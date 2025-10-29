@@ -1,0 +1,112 @@
+Reconnaissance
+
+Common active reconnaissance tools and methods include the following:
+Host enumeration
+Network enumeration
+User enumeration
+Group enumeration
+Network share enumeration
+Web page enumeration
+Application enumeration
+Service enumeration
+Packet crafting
+
+Common passive reconnaissance tools and methods include the following:
+Domain enumeration
+Packet inspection
+Open-source intelligence (OSINT)
+Recon-ng
+Eavesdropping
+
+TIP Various tools, such as Recon-ng, the Harvester, and Maltego, help automate the process of passive reconnaissance and support many DNS-based and Whois queries. Several of these tools are covered in Module 10 and are listed in Omar Santos' GitHub repository at https://github.com/The-Art-of-Hacking/h4cker/tree/master/osint.
+
+The whois tool can identify domain technical and administrative contacts such as domain ID, domain creation date, registrar, and domain administrator.
+man nslookup
+
+;201.5.163.72.in-addr.arpa.     IN      PTR
+Because the host is named hsrp-72-163-1-1, it is probably the default gateway address assigned to an HSRP router configuration.
+host 72.163.10.1
+Host can also be used to perform a quick IP address lookup for a known hostname.
+The host output only contains the IP address, not the DNS server or other information.
+Tools such as crt.sh enable you to obtain detailed certificate transparency information about any given domain
+
+Lab:
+Objectives
+View Certificate Information on Hosts
+Access Detailed Certificate Information
+Use SSL Analysis Tools in Kali
+Use Kali Tools to Gather Certificate Information
+
+ The format of public key certificate information is specified by the X.509 standard.
+Some SSL certificates are stored locally on network hosts. These certificates allow secure communication between a host and a server through a certificate chain. A host stores intermediate and root certificates as part of the SSL authentication process
+
+SSLscan: Quickly tests SSL/TLS enabled services to see which ciphers and protocols are supported.
+Nmap with SSL/TLS Scripts: Includes scripts for SSL/TLS enumeration and testing, helping identify supported protocols, ciphers, and potential vulnerabilities.
+SSLyze: A comprehensive SSL/TLS scanner that analyzes the configuration of SSL/TLS-enabled servers.
+TestSSL.sh: Checks a server's service on any port for the support of TLS/SSL ciphers, protocols, and some cryptographic flaws.
+SSLh: Determines the exact SSL/TLS service running on a given port, even if it is hidden behind a proxy or a load balancer.
+Exploitation Tools:
+
+SSLStrip: Exploits a vulnerability in the way SSL/TLS is implemented in web browsers to downgrade HTTPS connections to HTTP, allowing for man-in-the-middle attacks.
+SSLsplit: Intercepts, inspects, and modifies SSL/TLS connections, enabling man-in-the-middle attacks.
+Utility Tools:
+
+OpenSSL: A full-featured toolkit for creating, managing, and debugging SSL/TLS connections.
+GnuTLS: A secure communications library implementing the SSL, TLS, and DTLS protocols, providing similar functionality to OpenSSL.
+
+sslscan skillsforall.com | aha > sfa_cert.html
+sslscan will save the file in the Kali Home directory as indicated by the prompt. You can add a path to the filename or run the terminal from a destination directory to save it elsewhere.
+The crt.sh is by far the most detailed. It finds subdomains that other tools did not see.
+
+You can obtain a lot of information from metadata in files such as images, Microsoft Word documents, Excel files, PowerPoint files, and more. For instance, Exchangeable Image File Format (Exif) is a specification that defines the formats for images, sound, and supplementary tags used by digital cameras, mobile phones, scanners, and other systems that process image and sound files. Figure 3-3 shows the Exif data of a digital image (picture) captured by an iPhone.
+
+By using basic search techniques combined with advanced operators, both you and attackers can use Google as a powerful vulnerability search tool. The following are some advanced operators:
+
+Filetype: Directs Google to search only within the text of a particular type of file (for example, filetype:xls)
+Inurl: Directs Google to search only within the specified URL of a document (for example, inurl:search-text)
+Link: Directs Google to search within hyperlinks for a specific term (for example, link:www.domain.com)
+Intitle: Directs Google to search for a term within the title of a document (for example, intitle: “Index of /etc”)
+By using these advanced operators in combination with key terms, both you and attackers can get Google to uncover many pieces of sensitive information that shouldn’t be revealed. These search strings are often called Google dorks.
+
+To see how Google dorking works, enter the following phrase into Google:
+
+intext:JSESSIONID OR intext:PHPSESSID inurl:access.log ext:log
+This query searches in a URL for the session IDs that could be used to potentially impersonate users. It's not unusual for this search to find more than 100 sites that store sensitive session IDs in logs that were publicly accessible. If these IDs have not timed out, they could be used to gain access to restricted resources.
+
+You can use advanced operators to search for many types of data. The following is another example of a Google search string (or Google dork) that can reveal passwords of web applications:
+
+"public $user =" | "public $password = " | "public $secret =" | "public $db =" ext:txt | ext:log -git
+
+visit the Google Hacking Database (GHDB) repositories at https://www.exploit-db.com/google-hacking-database/. GHDB has the following search categories:
+
+Footholds
+Files containing usernames
+Sensitive directories
+Web server detection
+Vulnerable files
+Vulnerable servers
+Error messages
+Files containing juicy info
+Files containing passwords
+Sensitive online shopping info
+Network or vulnerability data
+Pages containing login portals
+Various online devices
+Advisories and vulnerabilities
+
+Public Source Code Repositories
+
+An attacker can obtain extremely valuable information from public source code repositories such as GitHub and GitLab. Most of the applications and products we consume today use open-source software that is freely available in these public repositories. Attackers can find vulnerabilities in those software packages and use them to their advantage. Similarly, as a penetration tester, you can obtain valuable information from these public repositories. Even if you do not immediately find security vulnerabilities in the code, these repositories can give you insights into the architecture and underlying code used in the organization’s applications and infrastructure.
+
+Many file types contain metadata in addition to file content. Exchangeable Image File Format (Exif) is a specification that defines the formats for images, sound, and supplementary tags used by digital cameras, mobile phones, scanners, and other systems that process image and sound files. The Exif tool can be used to reveal the metadata of an image.
+
+A Google dork query, referred to as a dork, is a search string or custom query that uses advanced search operators combined with key terms to find information not readily available on a website. This information includes pieces of sensitive information that should not be revealed.
+
+It is possible to learn more about a person or organization by searching on a known email address. It is useful to determine if employees of a company have had their work email addresses compromised. Several online services provide the ability to search on individual email addresses and entire domains to reveal breaches. Some of those sites are:
+
+haveibeenpwned.com
+f-secure.com
+hacknotice.com
+breachdirectory.com
+keepersecurity.com
+
