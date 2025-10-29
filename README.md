@@ -1,4 +1,4 @@
-# Cisco NetAcad — Ethical Hacker (Ongoing)
+# Cisco NetAcad (Course)Ethical Hacker (Ongoing)
 
 **Status:** In progress — 3 / 8 modules completed.
 
